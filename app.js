@@ -220,19 +220,28 @@ async function extractTextFromPdf(file, onProgress) {
     if (onProgress) onProgress(p, pdf.numPages);
     const page = await pdf.getPage(p);
     const textContent = await page.getTextContent();
+    // Sort items top-to-bottom (y desc), then left-to-right (x asc) so headers like
+    // "Section : General Paper" always precede Q.1 regardless of PDF stream order.
+    const items = textContent.items
+      .filter((it) => 'str' in it && it.str.trim())
+      .map((it) => ({
+        str: it.str,
+        x: it.transform[4],
+        y: Math.round(it.transform[5] / 3) * 3,
+      }))
+      .sort((a, b) => (Math.abs(b.y - a.y) > 4 ? b.y - a.y : a.x - b.x));
+
     const lines = [];
     let currentY = null;
     let currentLine = [];
 
-    for (const item of textContent.items) {
-      if (!('str' in item)) continue;
-      const y = Math.round(item.transform[5] / 3) * 3;
-      if (currentY !== null && Math.abs(y - currentY) > 4) {
+    for (const item of items) {
+      if (currentY !== null && Math.abs(item.y - currentY) > 4) {
         lines.push(currentLine.join(' ').replace(/\s+/g, ' ').trim());
         currentLine = [];
       }
-      if (item.str.trim()) currentLine.push(item.str);
-      currentY = y;
+      currentLine.push(item.str);
+      currentY = item.y;
     }
     if (currentLine.length) {
       lines.push(currentLine.join(' ').replace(/\s+/g, ' ').trim());
