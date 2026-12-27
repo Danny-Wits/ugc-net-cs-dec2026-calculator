@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>UGC NET Dec 2026 CS Marks Calculator</title>
+  <link rel="stylesheet" href="style.css" />
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js" defer></script>
+</head>
+<body>
+  <div class="container">
+    <header class="header">
+      <div>
+        <h1>UGC NET Dec 2026 — CS Marks Calculator</h1>
+        <p class="subtitle">Subject 87: Computer Science and Applications · Shift: 14/12/2026 (3:00 PM – 6:00 PM) · Marking: <strong>+2 / 0</strong></p>
+      </div>
+      <div class="header-actions">
+        <span class="key-pill">Static Answer Key Loaded (150 QIDs)</span>
+        <button id="clearAllBtn" class="btn btn-ghost btn-sm" type="button">Reset</button>
+      </div>
+    </header>
+
+    <section class="card upload-card">
+      <div id="userDropzone" class="dropzone dropzone-lg" tabindex="0">
+        <span class="dz-title">Drop your Response Sheet PDF here (or click to browse)</span>
+        <small>Supports Digialm <code>.pdf</code>, <code>.html</code>, or <code>.txt</code> · Calculates automatically by Question ID</small>
+        <input id="userFile" type="file" accept=".pdf,.html,.htm,.txt" hidden />
+      </div>
+      <div id="userAlert" class="alert alert-info hidden"></div>
+
+      <details class="paste-fallback">
+        <summary>Or paste response sheet text manually</summary>
+        <textarea id="userAnswersInput" rows="7" placeholder="Paste your Digialm response sheet text here..."></textarea>
+        <div class="input-footer">
+          <span id="userCount" class="count-badge">0 questions detected</span>
+          <button id="calculateBtn" class="btn btn-primary btn-sm" type="button">Calculate Score</button>
+        </div>
+      </details>
+    </section>
+
+    <section id="resultsSection" class="results-section hidden">
+      <div id="shiftWarning" class="alert alert-warn hidden"></div>
+
+      <div id="candidateCard" class="card candidate-card hidden">
+        <div class="candidate-grid" id="candidateGrid"></div>
+      </div>
+
+      <div class="stats-grid stats-4">
+        <div class="stat-card stat-primary">
+          <span class="stat-label">Net Marks</span>
+          <strong id="netMarksValue" class="stat-value">0</strong>
+          <span id="maxMarksValue" class="stat-sub">out of 300</span>
+        </div>
+        <div class="stat-card">
+          <span class="stat-label">Correct</span>
+          <strong id="correctCountValue" class="stat-value text-green">0</strong>
+          <span id="correctScoreSub" class="stat-sub">+0 marks</span>
+        </div>
+        <div class="stat-card">
+          <span class="stat-label">Wrong</span>
+          <strong id="wrongCountValue" class="stat-value text-red">0</strong>
+          <span class="stat-sub">0 marks (no negative)</span>
+        </div>
+        <div class="stat-card">
+          <span class="stat-label">Unattempted</span>
+          <strong id="unattemptedCountValue" class="stat-value text-muted">0</strong>
+          <span id="accuracyValue" class="stat-sub">Accuracy: 0%</span>
+        </div>
+      </div>
+
+      <div id="sectionCard" class="card">
+        <div class="section-title-row">
+          <h2>Paper-wise Breakdown</h2>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Section</th>
+                <th>Total Qs</th>
+                <th>Correct</th>
+                <th>Wrong</th>
+                <th>Unattempted</th>
+                <th>Score</th>
+              </tr>
+            </thead>
+            <tbody id="sectionBody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="card breakdown-card">
+        <div class="breakdown-header">
+          <h2>Question Breakdown</h2>
+          <div class="breakdown-controls">
+            <input id="searchInput" class="search-input" type="search" placeholder="Search QID or Q#..." />
+            <select id="sectionFilter" class="control-select">
+              <option value="all">All Sections</option>
+            </select>
+            <select id="sortSelect" class="control-select">
+              <option value="paper">Sort: Paper Order (Q#)</option>
+              <option value="qid">Sort: Question ID</option>
+            </select>
+            <button id="exportCsvBtn" class="btn btn-secondary btn-sm" type="button">Export CSV</button>
+          </div>
+        </div>
+        <div class="filter-tabs" role="tablist">
+          <button type="button" class="filter-btn active" data-filter="all">All</button>
+          <button type="button" class="filter-btn" data-filter="correct">Correct</button>
+          <button type="button" class="filter-btn" data-filter="wrong">Wrong</button>
+          <button type="button" class="filter-btn" data-filter="unattempted">Unattempted</button>
+          <button type="button" class="filter-btn" data-filter="multi">Multi-Option Key</button>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Q#</th>
+                <th>Section</th>
+                <th>Question ID</th>
+                <th>Answer Key</th>
+                <th>Your Answer</th>
+                <th>Sheet Status</th>
+                <th>Result</th>
+                <th>Marks</th>
+              </tr>
+            </thead>
+            <tbody id="breakdownBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <footer class="footer-note">
+      Static key built in for UGC NET Dec 2026 Computer Science (14/12/2026, 3–6 PM). Runs 100% locally in your browser.
+    </footer>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>

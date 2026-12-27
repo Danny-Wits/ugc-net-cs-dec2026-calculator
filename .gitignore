@@ -1,0 +1,6 @@
+# Personal response sheets and exported results (do not publish)
+*.pdf
+*.csv
+__pycache__/
+*.pyc
+.DS_Store
